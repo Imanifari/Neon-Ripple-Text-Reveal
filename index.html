@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Ripple Text</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 100%;
+        height: 100vh;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      h1 {
+        font-family: sans-serif;
+        font-size: 3rem;
+        font-weight: 800;
+        letter-spacing: 3px;
+        color: #0ff;
+        text-shadow: 0 0 15px #0ff8;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      h1::before {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        color: transparent;
+        background: radial-gradient(circle, #0ff 0%, transparent 60%);
+        opacity: 0.8;
+        transform: scale(0);
+        animation: move 2s ease-in-out infinite;
+      }
+      h1:hover::before {
+        animation: move 1.2s ease-in-out infinite;
+      }
+      @keyframes move {
+        0% {
+          transform: scale(0);
+          opacity: 1;
+        }
+        70% {
+          transform: scale(3);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 data-text="NEON RIPPLE">NEON RIPPLE</h1>
+  </body>
+</html>
